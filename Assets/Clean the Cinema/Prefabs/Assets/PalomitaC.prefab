@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4665739638245440574
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.690656
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.61108804
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.310543
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      propertyPath: m_Name
+      value: PalomitaC
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1311655955079090668}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 197266605820834352}
+  m_SourcePrefab: {fileID: 100100000, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+--- !u!1 &5476764909349437807 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 18de9e5690d800e4991699ea4b0f505d, type: 3}
+  m_PrefabInstance: {fileID: 4665739638245440574}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1311655955079090668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5476764909349437807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2521c3978fca7048a37981ba9d6edee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupItem
+  playerBag: {fileID: 0}
+  playerAbilities: {fileID: 0}
+  itemValue: 1
+--- !u!65 &197266605820834352
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5476764909349437807}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0035403916, y: 0.003654003, z: 0.004797404}
+  m_Center: {x: 0.000008706702, y: -0.00015174321, z: 0.00042929282}
