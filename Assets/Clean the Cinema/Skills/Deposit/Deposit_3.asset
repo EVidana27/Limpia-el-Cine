@@ -13,10 +13,22 @@ MonoBehaviour:
   m_Name: Deposit_3
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: Deposit 3
-  skillIcon: {fileID: 0}
-  moneyCost: 0
-  upgradeAmount: 0
-  skillUnlocked: 0
+  skillDescription: 'Deposit objects into the trash can from everywhere
+
+    Deposit Amount -> 8
+
+    Cooldown -> 35s'
+  moneyCost: 35
+  cooldownTime: 35
+  type: 4
   prerequisites:
   - {fileID: 11400000, guid: 0936e566ba5549347848049d62ab6ca1, type: 2}
   - {fileID: 11400000, guid: 1e6b5917075020b448601f6500716124, type: 2}
+  addBagCapacity: 0
+  addPickupAmount: 0
+  addPickupRange: 0
+  addMagnetAmount: 0
+  addMagnetRange: 0
+  addDepositAmount: 5
+  unlocksMagnetAbility: 0
+  unlocksDepositAbility: 0

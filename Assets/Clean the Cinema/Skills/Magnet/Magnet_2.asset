@@ -13,9 +13,21 @@ MonoBehaviour:
   m_Name: Magnet_2
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: 
-  skillIcon: {fileID: 0}
-  moneyCost: 0
-  upgradeAmount: 5
-  skillUnlocked: 0
+  skillDescription: 'Magnet Cooldown -> 60s
+
+    Magnet Range -> 24
+
+    Magnet Items -> 3'
+  moneyCost: 40
+  cooldownTime: 60
+  type: 3
   prerequisites:
   - {fileID: 11400000, guid: db01e610cb1f91b47bce0c70dc63a54b, type: 2}
+  addBagCapacity: 0
+  addPickupAmount: 0
+  addPickupRange: 0
+  addMagnetAmount: 2
+  addMagnetRange: 16
+  addDepositAmount: 0
+  unlocksMagnetAbility: 0
+  unlocksDepositAbility: 0

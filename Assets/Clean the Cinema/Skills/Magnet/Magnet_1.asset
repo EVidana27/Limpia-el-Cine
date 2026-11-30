@@ -13,8 +13,18 @@ MonoBehaviour:
   m_Name: Magnet_1
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: 
-  skillIcon: {fileID: 0}
-  moneyCost: 0
-  upgradeAmount: 2
-  skillUnlocked: 0
+  skillDescription: 'Pull nearby items to your bag automatically
+
+'
+  moneyCost: 25
+  cooldownTime: 80
+  type: 3
   prerequisites: []
+  addBagCapacity: 0
+  addPickupAmount: 0
+  addPickupRange: 0
+  addMagnetAmount: 1
+  addMagnetRange: 8
+  addDepositAmount: 0
+  unlocksMagnetAbility: 1
+  unlocksDepositAbility: 0

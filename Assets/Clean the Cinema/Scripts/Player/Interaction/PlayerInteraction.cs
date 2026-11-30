@@ -19,11 +19,12 @@ public class PlayerInteraction : MonoBehaviour
 
     [Header("Outline")]
     [SerializeField] private string outlineLayerName = "Outline";
-    [SerializeField] private string defaultLayerName = "Default";
+    [SerializeField] private string defaultLayerName = "Interactable";
     
     
     private int outlineLayer;
     private int defaultLayer;
+    private int previousLayer;
 
     private Renderer targetRenderer;
 
@@ -57,22 +58,18 @@ public class PlayerInteraction : MonoBehaviour
 
         if(newTarget != target)
         {
-            target = newTarget;
-            targetRenderer = newTargetRenderer;
-           
-            if(target != null && targetRenderer.gameObject.layer == outlineLayer)
+            if(targetRenderer != null)
             {
-            targetRenderer.gameObject.layer = defaultLayer;
+                targetRenderer.gameObject.layer = previousLayer;
+                targetRenderer = null;
             }
-
-            if (target != null && targetRenderer != null)
+            target = newTarget;
+            
+            if(target != null && newTargetRenderer != null)
             {
+                targetRenderer = newTargetRenderer;
+                previousLayer = targetRenderer.gameObject.layer;
                 targetRenderer.gameObject.layer = outlineLayer;
-            } 
-
-            if(targetRenderer == null)
-            {
-                
             }
         }
 

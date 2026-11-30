@@ -13,7 +13,18 @@ MonoBehaviour:
   m_Name: Pickup_1
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: 
-  skillIcon: {fileID: 0}
-  moneyCost: 0
-  upgradeAmount: 0
+  skillDescription: 'Pickup more items at once
+
+    Items -> 2'
+  moneyCost: 10
+  cooldownTime: 0
+  type: 1
   prerequisites: []
+  addBagCapacity: 0
+  addPickupAmount: 1
+  addPickupRange: 0
+  addMagnetAmount: 0
+  addMagnetRange: 0
+  addDepositAmount: 0
+  unlocksMagnetAbility: 0
+  unlocksDepositAbility: 0

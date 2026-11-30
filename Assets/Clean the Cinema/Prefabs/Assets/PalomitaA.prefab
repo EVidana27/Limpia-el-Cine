@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PalomitaA
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 398aa88ab182407479e1c2f088f60901, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -94,6 +98,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupItem
   playerBag: {fileID: 0}
   playerAbilities: {fileID: 0}
+  pickupMask:
+    serializedVersion: 2
+    m_Bits: 640
   itemValue: 1
 --- !u!65 &4545385731328444127
 BoxCollider:

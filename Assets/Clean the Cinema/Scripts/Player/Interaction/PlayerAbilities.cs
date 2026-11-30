@@ -31,6 +31,7 @@ public class PlayerAbilities : MonoBehaviour
     private PlayerBag bag;
 
     [SerializeField] private float debugTimer; 
+    [SerializeField] private LayerMask objectsMask;
 
     private void Awake()
     {
@@ -68,7 +69,7 @@ public class PlayerAbilities : MonoBehaviour
     {
         if (!hasMagnetAbility) return;
 
-        Collider[] hits = Physics.OverlapSphere(transform.position,magnetRadius);
+        Collider[] hits = Physics.OverlapSphere(transform.position,magnetRadius,objectsMask);
         int collectedCount =0;
         foreach(Collider hit in hits)
         {

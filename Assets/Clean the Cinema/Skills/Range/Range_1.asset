@@ -13,7 +13,18 @@ MonoBehaviour:
   m_Name: Range_1
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: 
-  skillIcon: {fileID: 0}
-  moneyCost: 0
-  upgradeAmount: 0
+  skillDescription: 'Increases the range of the items you pick up with the pickup ability
+
+    Range -> 5'
+  moneyCost: 15
+  cooldownTime: 0
+  type: 2
   prerequisites: []
+  addBagCapacity: 0
+  addPickupAmount: 0
+  addPickupRange: 5
+  addMagnetAmount: 0
+  addMagnetRange: 0
+  addDepositAmount: 0
+  unlocksMagnetAbility: 0
+  unlocksDepositAbility: 0

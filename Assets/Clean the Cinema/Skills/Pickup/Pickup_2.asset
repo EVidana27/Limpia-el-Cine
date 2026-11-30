@@ -13,9 +13,17 @@ MonoBehaviour:
   m_Name: Pickup_2
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: 
-  skillIcon: {fileID: 0}
-  moneyCost: 0
-  upgradeAmount: 0
-  skillUnlocked: 0
+  skillDescription: Items -> 4
+  moneyCost: 15
+  cooldownTime: 0
+  type: 1
   prerequisites:
   - {fileID: 11400000, guid: 06a81969dc9fab449b1552e4378f79e7, type: 2}
+  addBagCapacity: 0
+  addPickupAmount: 2
+  addPickupRange: 0
+  addMagnetAmount: 0
+  addMagnetRange: 0
+  addDepositAmount: 0
+  unlocksMagnetAbility: 0
+  unlocksDepositAbility: 0

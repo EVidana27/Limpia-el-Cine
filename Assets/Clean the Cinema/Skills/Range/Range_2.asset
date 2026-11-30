@@ -13,9 +13,17 @@ MonoBehaviour:
   m_Name: Range_2
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: 
-  skillIcon: {fileID: 0}
-  moneyCost: 0
-  upgradeAmount: 0
-  skillUnlocked: 0
+  skillDescription: Range -> 15
+  moneyCost: 25
+  cooldownTime: 0
+  type: 2
   prerequisites:
   - {fileID: 11400000, guid: e76b0ac5d228aa248842daa67f1f52f1, type: 2}
+  addBagCapacity: 0
+  addPickupAmount: 0
+  addPickupRange: 10
+  addMagnetAmount: 0
+  addMagnetRange: 0
+  addDepositAmount: 0
+  unlocksMagnetAbility: 0
+  unlocksDepositAbility: 0

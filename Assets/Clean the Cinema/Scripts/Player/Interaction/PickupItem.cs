@@ -4,6 +4,7 @@ public class PickupItem : MonoBehaviour, IInteractable
 {
     [SerializeField] private PlayerBag playerBag;
     [SerializeField] private PlayerAbilities playerAbilities;
+    [SerializeField] private LayerMask pickupMask;
 
     [SerializeField] private int itemValue;
     public int ItemValue => itemValue;
@@ -46,7 +47,7 @@ public class PickupItem : MonoBehaviour, IInteractable
         if (collectedCount >= playerAbilities.PickupAmount || playerAbilities.CheckRadius <= 0f)
             return;
 
-        Collider[] hits = Physics.OverlapSphere(transform.position, playerAbilities.CheckRadius);
+        Collider[] hits = Physics.OverlapSphere(transform.position, playerAbilities.CheckRadius,pickupMask);
 
         foreach(Collider hit in hits)
         {
