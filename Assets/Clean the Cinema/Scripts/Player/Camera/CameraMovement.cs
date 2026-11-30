@@ -29,6 +29,7 @@ public class CameraMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(GameManager.instance.currentState == GameState.Waiting) return;
         lookDirection = lookAction.ReadValue<Vector2>();
 
         float mouseX = lookDirection.x * mouseSensitivity;

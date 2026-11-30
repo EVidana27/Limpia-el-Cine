@@ -13,8 +13,16 @@ MonoBehaviour:
   m_Name: Deposit_1
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: 'Deposit '
-  skillIcon: {fileID: 0}
+  skillDescription: 
   moneyCost: 0
-  upgradeAmount: 0
-  skillUnlocked: 0
+  cooldownTime: 0
+  type: 4
   prerequisites: []
+  addBagCapacity: 0
+  addPickupAmount: 0
+  addPickupRange: 0
+  addMagnetAmount: 0
+  addMagnetRange: 0
+  addDepositAmount: 0
+  unlocksMagnetAbility: 0
+  unlocksDepositAbility: 0

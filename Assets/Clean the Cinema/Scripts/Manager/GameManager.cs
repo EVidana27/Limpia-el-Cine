@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int pickedItemsProgress;
     [SerializeField] private RandomInstantiation instances;
     [SerializeField] private int progressAmount;
+    public int PickedItemProgress => pickedItemsProgress;
 
 
     [Header("Panels")]
@@ -21,9 +22,26 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Playing;
     }
 
-    public void AddToProgress()
+    public void AddToProgress(int addAmount)
     {
-        pickedItemsProgress++;
+        pickedItemsProgress+=addAmount;
+    }
+
+    public void ReduceToProgress(int amount)
+    {
+        pickedItemsProgress-=amount;
+        if(pickedItemsProgress < 0)
+        {
+            pickedItemsProgress =0;
+        }
+    }
+
+    public int ConsumeProgress(int consumeAmount)
+    {
+        int minAmount = Mathf.Min(consumeAmount, pickedItemsProgress);
+        pickedItemsProgress-= minAmount;
+        progressAmount += minAmount;
+        return minAmount;
     }
 
     public void UpdateProgress()

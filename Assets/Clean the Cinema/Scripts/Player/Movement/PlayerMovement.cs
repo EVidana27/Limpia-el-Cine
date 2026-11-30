@@ -81,7 +81,12 @@ public class PlayerMovement : MonoBehaviour
         if (IsGrounded())
         {
         isSprinting = sprintAction.IsPressed();
-        isCrouching = crouchAction.IsPressed();
+
+            if (crouchAction.WasPressedThisFrame())
+            {
+                isCrouching= !isCrouching;
+            }
+    
         }
 
         ManageSpeed();
