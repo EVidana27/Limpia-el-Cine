@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Limpia-el-Cine.slnx"
+    "dotnet.defaultSolution": "Limpia el Cine.slnx"
 }

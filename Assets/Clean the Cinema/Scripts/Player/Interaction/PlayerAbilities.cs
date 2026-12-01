@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -22,6 +23,21 @@ public class PlayerAbilities : MonoBehaviour
     [SerializeField] private float magnetRadius;
     [SerializeField] private bool hasMagnetAbility;
 
+    [Header("Cooldowns")]
+    [SerializeField] private float magnetCooldown;
+    [SerializeField] private float depositCooldown;
+
+    public float reduceMagnetCooldown;
+    public float reduceDepositCooldown;
+
+    private float magnetCooldownDuration;
+    private float depositCooldownDuration;
+    private float magnetCooldownTimer;
+    private float depositCooldownTimer;
+
+    [SerializeField] private TMP_Text magnetCooldownText;
+    [SerializeField] private TMP_Text depositCooldownText;
+
     [Header("Player Input")]
     [SerializeField] private PlayerInput playerInput;
     private InputAction abilityOneAction;
@@ -43,6 +59,7 @@ public class PlayerAbilities : MonoBehaviour
     {
         abilityOneAction = playerInput.actions["Ability_1"];
         abilityTwoAction = playerInput.actions["Ability_2"];
+        UpdateCooldownUI();
     }
 
     // Update is called once per frame
@@ -56,18 +73,49 @@ public class PlayerAbilities : MonoBehaviour
             debugTimer-= Time.deltaTime;
         }
 
-        if (abilityOneAction.WasPressedThisFrame())
+         if (magnetCooldownTimer > 0f)
+        magnetCooldownTimer -= Time.deltaTime;
+        else
+            magnetCooldownTimer = 0f;
+
+        if (depositCooldownTimer > 0f)
+            depositCooldownTimer -= Time.deltaTime;
+        else
+            depositCooldownTimer = 0f;
+
+        UpdateCooldownUI();
+
+        if (abilityOneAction.WasPressedThisFrame() && magnetCooldownTimer <= 0)
         {
-            debugTimer = 1f;
-            MagnetAbility();
+                MagnetAbility();
         }
 
-        if (abilityTwoAction.WasPressedThisFrame())
+        if (abilityTwoAction.WasPressedThisFrame() && depositCooldownTimer <= 0f)
         {
-            DepositAbility();
+                DepositAbility();
         }
     }
 
+   public void SetMagnetCooldown(float newCooldown)
+    {
+        if (newCooldown > 0f)
+            magnetCooldown = newCooldown;
+    }
+
+    public void SetDepositCooldown(float newCooldown)
+    {
+        if (newCooldown > 0f)
+            depositCooldown = newCooldown;
+    }
+
+  private void UpdateCooldownUI()
+    {
+        if (magnetCooldownText != null)
+            magnetCooldownText.text = Mathf.Max(0f, magnetCooldownTimer).ToString("F0");
+
+        if (depositCooldownText != null)
+            depositCooldownText.text = Mathf.Max(0f, depositCooldownTimer).ToString("F0");
+    }
     private void MagnetAbility()
     {
         if (!hasMagnetAbility || bag == null || magnetAmount <= 0 || magnetRadius <= 0f)
@@ -84,6 +132,12 @@ public class PlayerAbilities : MonoBehaviour
             if (item != null && item.TryCollect())
                 collectedCount++;
         }
+
+            if (collectedCount > 0)
+            {
+                debugTimer = 1f;
+                magnetCooldownTimer = magnetCooldown;
+            }
     }
 
     private void OnDrawGizmos()
@@ -96,14 +150,21 @@ public class PlayerAbilities : MonoBehaviour
     }
 
 
-    private void DepositAbility()
+   private void DepositAbility()
+{
+    if (!hasDepositAbility) return;
+    if (GameManager.instance == null || GameManager.instance.PickedItemProgress <= 0) return;
+    if (station == null || depositAmount <= 0) return;
+
+    int beforeDeposit = GameManager.instance.PickedItemProgress;
+    station.DepositAbility(depositAmount);
+    int afterDeposit = GameManager.instance.PickedItemProgress;
+
+    
+   if (afterDeposit < beforeDeposit)
     {
-        if(!hasDepositAbility) return;
-        if(GameManager.instance.PickedItemProgress <=0) return;
-        if (station != null)
-            station.DepositAbility(depositAmount);
-
-
+        depositCooldownTimer = depositCooldown;
+    }
     }
 
 

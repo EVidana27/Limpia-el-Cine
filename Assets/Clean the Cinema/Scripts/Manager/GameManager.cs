@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Panels")]
     [SerializeField] private GameObject victoryPanel;
+    [SerializeField] private GameObject roundCompletePanel;
 
     [Header("Rounds")]
     [Min(0.1f)] [SerializeField] private float victoryDisplaySeconds = 3f;
@@ -35,6 +36,8 @@ public class GameManager : MonoBehaviour
     private PlayerBag playerBag;
     private UpgradeMenu upgradeMenu;
     private TMP_Text victoryText;
+    private SkillManager skillManager;
+    private bool hasWon;
 
     private void Awake()
     {
@@ -42,6 +45,12 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Playing;
         pickedItemsProgress = 0;
         progressAmount = 0;
+
+        if(roundCompletePanel != null)
+        {
+            roundCompletePanel.SetActive(false);
+        }
+
         if (victoryPanel != null)
         {
             victoryPanel.SetActive(false);
@@ -58,6 +67,7 @@ public class GameManager : MonoBehaviour
     {
         playerBag = FindAnyObjectByType<PlayerBag>();
         upgradeMenu = FindAnyObjectByType<UpgradeMenu>();
+        skillManager = FindAnyObjectByType<SkillManager>();
         CreateRoundLabel();
         RefreshProgress();
         UpdateCursorState();
@@ -123,12 +133,49 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         UpdateCursorState();
-        if (changingRound || instances == null || !instances.HasGenerated ||
+        if (hasWon || changingRound || instances == null || !instances.HasGenerated ||
             instances.TotalItemAmount <= 0 || currentState == GameState.Defeat)
             return;
 
         if (progressAmount >= instances.TotalItemAmount)
+        {
+            if(skillManager != null && skillManager.isTreeCompleted())
+            {
+                TriggerFinalVictory();
+            } else
+            {
             StartCoroutine(StartNextRound());
+                
+            }
+            
+        }
+    }
+
+    private void TriggerFinalVictory()
+    {
+        hasWon = true;
+        changingRound = true;
+        currentState = GameState.Victory;
+        UpdateCursorState();
+
+        if(playerSource != null && winClip != null)
+        {
+            playerSource.pitch = 1f;
+            playerSource.PlayOneShot(winClip);
+        }
+        if (upgradeMenu != null)
+            upgradeMenu.CloseMenu();
+
+        if (roundCompletePanel != null)
+            roundCompletePanel.SetActive(false);
+
+        RefreshProgress();
+
+        if (victoryPanel != null)
+        {
+            victoryPanel.SetActive(true);
+            victoryPanel.transform.SetAsLastSibling();
+        }
     }
 
     private IEnumerator StartNextRound()
@@ -141,14 +188,15 @@ public class GameManager : MonoBehaviour
             playerSource.pitch = 1f;
             playerSource.PlayOneShot(winClip);
         }
+
         if (upgradeMenu != null)
             upgradeMenu.CloseMenu();
         RefreshProgress();
 
-        if (victoryPanel != null)
+        if (roundCompletePanel != null)
         {
-            victoryPanel.SetActive(true);
-            victoryPanel.transform.SetAsLastSibling();
+            roundCompletePanel.SetActive(true);
+            roundCompletePanel.transform.SetAsLastSibling();
         }
         yield return new WaitForSecondsRealtime(Mathf.Max(0.1f, victoryDisplaySeconds));
 
@@ -164,8 +212,8 @@ public class GameManager : MonoBehaviour
         RoundNumber++;
         roundEvents.PlayRandomEvent(RoundNumber);
 
-        if (victoryPanel != null)
-            victoryPanel.SetActive(false);
+        if (roundCompletePanel != null)
+            roundCompletePanel.SetActive(false);
         currentState = GameState.Playing;
         changingRound = false;
         UpdateCursorState();

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pickup_1
   m_EditorClassIdentifier: Assembly-CSharp::SkillTree
   skillName: 
-  skillDescription: 'Pickup more items at once
+  skillDescription: 'Pickup more items at once (if they are nearby another object, the range can be upgraded)
 
     Items -> 2'
   moneyCost: 10

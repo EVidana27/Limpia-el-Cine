@@ -6,8 +6,12 @@ public class SkillManager : MonoBehaviour
 {
     [SerializeField] private PlayerBag bag;
     [SerializeField] private PlayerAbilities abilities;
+    [SerializeField] private List<SkillTree> allSkills = new();
     private HashSet<SkillTree> unlockedSkills = new();
     public event Action OnSkillChanged;
+    public event Action OnSkillTreeCompleted;
+    private bool hasTriggeredCompletion;
+    
     
     private void Awake()
 {
@@ -27,6 +31,18 @@ public class SkillManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public bool isTreeCompleted()
+    {
+        if(allSkills == null || allSkills.Count ==0) return false;
+
+        foreach(var skill in allSkills)
+        {
+            if(skill==null) continue;
+            if(!unlockedSkills.Contains(skill)) return false;
+        }
+        return true;
     }
 
     public bool isUnlocked(SkillTree skill)
@@ -64,6 +80,12 @@ public class SkillManager : MonoBehaviour
 
         ApplyUpgrades(skill);
         OnSkillChanged?.Invoke();
+
+        if(!hasTriggeredCompletion && isTreeCompleted())
+        {
+            hasTriggeredCompletion = true;
+            OnSkillTreeCompleted?.Invoke();
+        }
         return true;
         
     }
@@ -95,6 +117,7 @@ public class SkillManager : MonoBehaviour
                     abilities.UnlockMagnet();
                 }
             abilities.UpgradeMagnet(skill.addMagnetAmount,skill.addMagnetRange); 
+            abilities.SetMagnetCooldown(skill.cooldownTime);
             break;
 
             case SkillType.Deposit:
@@ -103,6 +126,7 @@ public class SkillManager : MonoBehaviour
                     abilities.UnlockDeposit();
                 }
             abilities.UpgradeDeposit(skill.addDepositAmount);
+            abilities.SetDepositCooldown(skill.cooldownTime);
             break;
         }
     }
