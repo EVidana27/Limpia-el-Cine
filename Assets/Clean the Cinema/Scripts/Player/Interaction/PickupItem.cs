@@ -5,98 +5,53 @@ public class PickupItem : MonoBehaviour, IInteractable
     [SerializeField] private PlayerBag playerBag;
     [SerializeField] private PlayerAbilities playerAbilities;
     [SerializeField] private LayerMask pickupMask;
-
     [SerializeField] private int itemValue;
+
     public int ItemValue => itemValue;
+    public bool IsCollected => isCollected;
     private bool isCollected;
 
-    private float debugTimer; 
-
-    void Awake()
+    private void Awake()
     {
         playerBag = FindAnyObjectByType<PlayerBag>();
         playerAbilities = FindAnyObjectByType<PlayerAbilities>();
     }
 
-    void Update()
-    {
-        if(debugTimer > 0f)
-        {
-            debugTimer-= Time.deltaTime;
-        }
-    }
-
-
-
     public void Interact()
     {
-        debugTimer = 1f;
-        if(isCollected || playerBag == null) return;
-
-        int collectedCount =0;
-
-        if (TryToCollect(this))
-        {
-            collectedCount++;
-        }
-        else
-        {
+        Vector3 pickupPosition = transform.position;
+        if (!TryCollect())
             return;
-        }
-
-        if (collectedCount >= playerAbilities.PickupAmount || playerAbilities.CheckRadius <= 0f)
+        if (playerAbilities == null || playerAbilities.PickupAmount <= 1 ||
+            playerAbilities.CheckRadius <= 0f)
             return;
 
-        Collider[] hits = Physics.OverlapSphere(transform.position, playerAbilities.CheckRadius,pickupMask);
-
-        foreach(Collider hit in hits)
+        int collectedCount = 1;
+        Collider[] hits = Physics.OverlapSphere(pickupPosition, playerAbilities.CheckRadius,
+            pickupMask, QueryTriggerInteraction.Collide);
+        foreach (Collider hit in hits)
         {
-            if(collectedCount >= playerAbilities.PickupAmount) break;
-            if(gameObject == hit.gameObject) continue;
-
-            if(hit.TryGetComponent(out PickupItem item))
-            {
-                if(item == null  || item.isCollected) continue;
-                if (TryToCollect(item))
-                {
-                    collectedCount++;
-                } else
-                {
-                    break;
-                }
-
-        
-            }
-            
+            if (collectedCount >= playerAbilities.PickupAmount ||
+                playerBag.CurrentBagAmount >= playerBag.BagCapacity)
+                break;
+            PickupItem item = hit.GetComponentInParent<PickupItem>();
+            if (item != null && item.TryCollect())
+                collectedCount++;
         }
-        
     }
 
-
-    private bool TryToCollect(PickupItem item)
+    public bool TryCollect()
     {
-        if(item == null || item.isCollected) return false;
-        if(playerBag.CurrentBagAmount + 1 > playerBag.BagCapacity) return false;
-        item.isCollected = true;
-        MoneyManager.instance.AccumulateMoney(item.itemValue);
-        playerBag.PickupItem(1, item.gameObject);
+        if (isCollected || !isActiveAndEnabled || playerBag == null ||
+            GameManager.instance == null || MoneyManager.instance == null ||
+            GameManager.instance.currentState != GameState.Playing ||
+            playerBag.CurrentBagAmount >= playerBag.BagCapacity)
+            return false;
+
+        // Clic and magnet share this flag, including objects with multiple colliders.
+        isCollected = true;
+        MoneyManager.instance.AccumulateMoney(itemValue);
+        playerBag.PickupItem(1, gameObject);
         return true;
-
-        
     }
-
-
-     private void OnDrawGizmos()
-    {
-        if(debugTimer > 0f)
-        {
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position,playerAbilities.CheckRadius);
-        }
-    }
-
-
-
-
-
 }

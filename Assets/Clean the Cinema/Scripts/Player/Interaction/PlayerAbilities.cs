@@ -48,6 +48,9 @@ public class PlayerAbilities : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.instance == null || GameManager.instance.currentState != GameState.Playing)
+            return;
+
         if(debugTimer > 0f)
         {
             debugTimer-= Time.deltaTime;
@@ -67,29 +70,20 @@ public class PlayerAbilities : MonoBehaviour
 
     private void MagnetAbility()
     {
-        if (!hasMagnetAbility) return;
+        if (!hasMagnetAbility || bag == null || magnetAmount <= 0 || magnetRadius <= 0f)
+            return;
 
-        Collider[] hits = Physics.OverlapSphere(transform.position,magnetRadius,objectsMask);
-        int collectedCount =0;
-        foreach(Collider hit in hits)
+        Collider[] hits = Physics.OverlapSphere(transform.position, magnetRadius,
+            objectsMask, QueryTriggerInteraction.Collide);
+        int collectedCount = 0;
+        foreach (Collider hit in hits)
         {
-            if (collectedCount >= magnetAmount) break;
-            if(gameObject == hit.gameObject) continue;
-
-            if(hit.TryGetComponent(out PickupItem item))
-            {
-                if (item == null || item.gameObject == null) continue;
-                
-                if(bag.CurrentBagAmount + 1 > bag.BagCapacity) break;
-
-                MoneyManager.instance.AccumulateMoney(item.ItemValue);
-                bag.PickupItem(1, item.gameObject);
+            if (collectedCount >= magnetAmount || bag.CurrentBagAmount >= bag.BagCapacity)
+                break;
+            PickupItem item = hit.GetComponentInParent<PickupItem>();
+            if (item != null && item.TryCollect())
                 collectedCount++;
-                
-            }
-            Debug.Log("Hit: " + hit.name);
         }
-         
     }
 
     private void OnDrawGizmos()
@@ -106,7 +100,8 @@ public class PlayerAbilities : MonoBehaviour
     {
         if(!hasDepositAbility) return;
         if(GameManager.instance.PickedItemProgress <=0) return;
-        station.DepositAbility(depositAmount);
+        if (station != null)
+            station.DepositAbility(depositAmount);
 
 
     }

@@ -50,11 +50,19 @@ public class PlayerBag : MonoBehaviour
         currentBagAmount+=amount;
         
 
+        // Stop participating in physics before deferred destruction.
+        item.SetActive(false);
         Destroy(item);
     }
 
     public void DepositObjects(int amount)
     {
-        currentBagAmount-=amount;
+        currentBagAmount = Mathf.Max(0, currentBagAmount - Mathf.Max(0, amount));
+    }
+
+    public void ResetForNewRound()
+    {
+        // Capacity upgrades survive; only the contents are cleared.
+        currentBagAmount = 0;
     }
 }

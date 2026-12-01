@@ -35,6 +35,10 @@ public class UpgradeMenu : MonoBehaviour
     {
         moneyText.text = MoneyManager.instance.CurrentMoney.ToString() + "$";
 
+        if (GameManager.instance.currentState == GameState.Victory ||
+            GameManager.instance.currentState == GameState.Defeat)
+            return;
+
         if (openMenuAction.WasPressedThisFrame())
         {
             isMenuOpen = !isMenuOpen;
@@ -58,5 +62,18 @@ public class UpgradeMenu : MonoBehaviour
         }
 
         
+    }
+
+    public void CloseMenu()
+    {
+        isMenuOpen = false;
+        if (menuPanel != null)
+            menuPanel.SetActive(false);
+        if (moneyText != null)
+            moneyText.gameObject.SetActive(false);
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        if (GameManager.instance != null && GameManager.instance.currentState == GameState.Waiting)
+            GameManager.instance.ChangeGameState(GameState.Playing);
     }
 }

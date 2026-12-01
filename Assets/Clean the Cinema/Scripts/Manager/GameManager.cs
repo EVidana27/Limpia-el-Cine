@@ -1,94 +1,208 @@
+using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-   public static GameManager instance;
+    public static GameManager instance;
 
     [SerializeField] private int pickedItemsProgress;
     [SerializeField] private RandomInstantiation instances;
     [SerializeField] private int progressAmount;
     [SerializeField] private TMP_Text progressText;
     public int PickedItemProgress => pickedItemsProgress;
-
+    public int RoundNumber { get; private set; } = 1;
 
     [Header("Panels")]
     [SerializeField] private GameObject victoryPanel;
 
-    [Header("Game State")]
-    [SerializeField] public GameState currentState;
+    [Header("Rounds")]
+    [Min(0.1f)] [SerializeField] private float victoryDisplaySeconds = 3f;
+    [SerializeField] private CinemaRoundEvents roundEvents;
+    [SerializeField] private TMP_Text roundText;
 
+    [Header("Game State")]
+    public GameState currentState;
     [SerializeField] private float maxValue;
     [SerializeField] private RectTransform progressBar;
 
+    private bool changingRound;
+    private PlayerBag playerBag;
+    private UpgradeMenu upgradeMenu;
+    private TMP_Text victoryText;
 
     private void Awake()
     {
         instance = this;
         currentState = GameState.Playing;
-        maxValue = 100;
+        pickedItemsProgress = 0;
+        progressAmount = 0;
+        if (victoryPanel != null)
+        {
+            victoryPanel.SetActive(false);
+            victoryText = victoryPanel.GetComponentInChildren<TMP_Text>(true);
+        }
+
+        if (roundEvents == null)
+            roundEvents = GetComponent<CinemaRoundEvents>();
+        if (roundEvents == null)
+            roundEvents = gameObject.AddComponent<CinemaRoundEvents>();
+    }
+
+    private void Start()
+    {
+        playerBag = FindAnyObjectByType<PlayerBag>();
+        upgradeMenu = FindAnyObjectByType<UpgradeMenu>();
+        CreateRoundLabel();
+        RefreshProgress();
     }
 
     public void AddToProgress(int addAmount)
     {
-        pickedItemsProgress+=addAmount;
+        if (currentState == GameState.Playing)
+            pickedItemsProgress += Mathf.Max(0, addAmount);
     }
 
     public void ReduceToProgress(int amount)
     {
-        pickedItemsProgress-=amount;
-        if(pickedItemsProgress < 0)
-        {
-            pickedItemsProgress =0;
-        }
+        pickedItemsProgress = Mathf.Max(0, pickedItemsProgress - Mathf.Max(0, amount));
     }
 
     public void SetValue(int amount)
     {
-        if(progressBar == null || maxValue <= 0f) return;
-        
-            float normalizedProgress = Mathf.Clamp01(amount / maxValue);
-            Vector3 barScale = progressBar.localScale;
-            barScale.x = normalizedProgress;
-            progressBar.localScale = barScale;
-        
+        maxValue = instances != null ? instances.TotalItemAmount : 0;
+        if (progressBar == null)
+            return;
+
+        Vector3 scale = progressBar.localScale;
+        scale.x = maxValue > 0f ? Mathf.Clamp01(amount / maxValue) : 0f;
+        progressBar.localScale = scale;
     }
 
     public int ConsumeProgress(int consumeAmount)
     {
-        int minAmount = Mathf.Min(consumeAmount, pickedItemsProgress);
-        pickedItemsProgress-= minAmount;
-        progressAmount += minAmount;
-        return minAmount;
+        if (currentState != GameState.Playing)
+            return 0;
+
+        int consumed = Mathf.Min(Mathf.Max(0, consumeAmount), pickedItemsProgress);
+        pickedItemsProgress -= consumed;
+        progressAmount += consumed;
+        RefreshProgress();
+        return consumed;
     }
 
     public void UpdateProgress()
     {
-        progressAmount += pickedItemsProgress;
+        ConsumeProgress(pickedItemsProgress);
+    }
+
+    private void RefreshProgress()
+    {
         SetValue(progressAmount);
-        progressText.text = ((float)progressAmount / instances.TotalItemAmount*100).ToString("F0") + "%";
-        pickedItemsProgress = 0;
+        int total = instances != null ? instances.TotalItemAmount : 0;
+        float percentage = total > 0 ? Mathf.Clamp01((float)progressAmount / total) * 100f : 0f;
+
+        if (progressText != null)
+            progressText.text = percentage.ToString("F0") + "%";
+        if (roundText != null)
+        {
+            string eventName = roundEvents != null ? roundEvents.CurrentEventName : "";
+            roundText.text = $"Ronda {RoundNumber}  |  {percentage:F0}%";
+            if (!string.IsNullOrEmpty(eventName))
+                roundText.text += $"\n<size=75%>{eventName}</size>";
+            roundText.gameObject.SetActive(currentState == GameState.Playing);
+        }
     }
 
     private void Update()
     {
-        Debug.Log(currentState);
+        if (changingRound || instances == null || !instances.HasGenerated ||
+            instances.TotalItemAmount <= 0 || currentState == GameState.Defeat)
+            return;
+
         if (progressAmount >= instances.TotalItemAmount)
-        {
-            currentState = GameState.Victory;
-            victoryPanel.SetActive(true);
-        }
+            StartCoroutine(StartNextRound());
     }
 
+    private IEnumerator StartNextRound()
+    {
+        changingRound = true;
+        currentState = GameState.Victory;
+        if (upgradeMenu != null)
+            upgradeMenu.CloseMenu();
+        RefreshProgress();
+
+        if (victoryPanel != null)
+        {
+            victoryPanel.SetActive(true);
+            victoryPanel.transform.SetAsLastSibling();
+        }
+        if (victoryText != null)
+        {
+            victoryText.text = $"¡Ronda {RoundNumber} completada!\n" +
+                $"<size=55%>La siguiente ronda comienza en {victoryDisplaySeconds:0.#} s\n" +
+                "Conservas tu dinero y tus mejoras</size>";
+        }
+
+        yield return new WaitForSecondsRealtime(Mathf.Max(0.1f, victoryDisplaySeconds));
+
+        roundEvents.ClearEvent();
+        if (playerBag != null)
+            playerBag.ResetForNewRound();
+        if (MoneyManager.instance != null)
+            MoneyManager.instance.ResetPendingMoney();
+
+        pickedItemsProgress = 0;
+        progressAmount = 0;
+        instances.GenerateRound();
+        RoundNumber++;
+        roundEvents.PlayRandomEvent(RoundNumber);
+
+        if (victoryPanel != null)
+            victoryPanel.SetActive(false);
+        currentState = GameState.Playing;
+        changingRound = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        RefreshProgress();
+    }
 
     public void ChangeGameState(GameState newState)
     {
+        if (changingRound)
+            return;
+
         currentState = newState;
+        RefreshProgress();
     }
 
-}
+    private void CreateRoundLabel()
+    {
+        if (roundText != null)
+            return;
 
+        TMP_Text style = progressText != null ? progressText : victoryText;
+        Canvas canvas = style != null ? style.GetComponentInParent<Canvas>() : null;
+        if (canvas == null)
+            return;
+
+        // Reuse the existing HUD font and canvas scale.
+        roundText = Instantiate(style, canvas.transform);
+        roundText.name = "Round Status";
+        roundText.raycastTarget = false;
+        roundText.enableAutoSizing = true;
+        roundText.fontSizeMin = 18f;
+        roundText.fontSizeMax = 30f;
+        roundText.alignment = TextAlignmentOptions.Center;
+        RectTransform rect = roundText.rectTransform;
+        rect.anchorMin = new Vector2(0.5f, 1f);
+        rect.anchorMax = rect.anchorMin;
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = new Vector2(0f, -20f);
+        rect.sizeDelta = new Vector2(700f, 80f);
+        rect.localScale = Vector3.one;
+    }
+}
 
 public enum GameState
 {

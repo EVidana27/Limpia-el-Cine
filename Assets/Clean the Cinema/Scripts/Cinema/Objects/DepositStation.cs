@@ -6,27 +6,28 @@ public class DepositStation : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        playerBag.DepositObjects(GameManager.instance.PickedItemProgress);
-        MoneyManager.instance.AddMoney();
-        GameManager.instance.UpdateProgress();
-        Debug.Log("Deposited");
+        if (playerBag != null)
+            DepositItems(playerBag.CurrentBagAmount);
     }
-
 
     public void DepositAbility(int deposit)
     {
-        if(deposit<=0) return;
-
-        int availableItems =GameManager.instance.PickedItemProgress;
-
-        if(availableItems <= 0) return;
-
-        int soldAmount = GameManager.instance.ConsumeProgress(deposit);
-        if (soldAmount <= 0) return;
-
-        playerBag.DepositObjects(soldAmount);
-        MoneyManager.instance.AddMoneyByAbility(soldAmount);
-        Debug.Log("Deposited Through Ability");
+        DepositItems(deposit);
     }
-    
+
+    private void DepositItems(int requestedAmount)
+    {
+        if (requestedAmount <= 0 || playerBag == null ||
+            GameManager.instance == null || MoneyManager.instance == null ||
+            GameManager.instance.currentState != GameState.Playing)
+            return;
+
+        int amount = Mathf.Min(requestedAmount, playerBag.CurrentBagAmount);
+        int depositedAmount = GameManager.instance.ConsumeProgress(amount);
+        if (depositedAmount <= 0)
+            return;
+
+        playerBag.DepositObjects(depositedAmount);
+        MoneyManager.instance.AddMoneyByAbility(depositedAmount);
+    }
 }

@@ -77,6 +77,12 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.instance != null && GameManager.instance.currentState != GameState.Playing)
+        {
+            movementDirection = Vector2.zero;
+            isSprinting = false;
+            return;
+        }
         movementDirection = movementAction.ReadValue<Vector2>();
         if (IsGrounded())
         {
@@ -96,6 +102,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (GameManager.instance != null && GameManager.instance.currentState != GameState.Playing)
+        {
+            playerRB.linearVelocity = new Vector3(0f, playerRB.linearVelocity.y, 0f);
+            return;
+        }
         MovePlayer();
     }
 
