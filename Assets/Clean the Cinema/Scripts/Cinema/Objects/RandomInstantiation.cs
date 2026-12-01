@@ -8,6 +8,10 @@ public class RandomInstantiation : MonoBehaviour
     [SerializeField] private Collider floorCollider;
     [Tooltip("Colliders that can support items: floors, stair treads or platforms.")]
     [SerializeField] private Collider[] spawnSurfaces;
+    [Tooltip("Restrict litter to the playable room, excluding backstage and exterior areas.")]
+    [SerializeField] private bool restrictSpawnArea;
+    [Tooltip("Allowed region in the floor collider's local space.")]
+    [SerializeField] private Bounds localSpawnArea = new Bounds(Vector3.zero, Vector3.one);
 
     [Header("Prefabs")]
     [Min(0)] [SerializeField] private int totalItemAmount;
@@ -95,6 +99,10 @@ public class RandomInstantiation : MonoBehaviour
 
                 if (selected.prefab.name == "Tapa")
                     position += Vector3.up * 0.33f;
+                else if (selected.prefab.name == "Caramelo")
+                    position += Vector3.up * 2f;
+                else if (selected.prefab.name.StartsWith("Palomita", System.StringComparison.Ordinal))
+                    position += Vector3.up;
 
                 Instantiate(selected.prefab, position, alignment * selected.prefab.transform.rotation);
                 Physics.SyncTransforms();
@@ -218,6 +226,9 @@ public class RandomInstantiation : MonoBehaviour
                 continue;
 
             Vector3 center = bottom + hit.normal * itemBounds.extents.y;
+            if (!IsInsideSpawnArea(center, itemBounds.extents, surfaceRotation))
+                continue;
+
             position = center - surfaceRotation * itemBounds.center;
             alignment = surfaceRotation;
             selected = candidate;
@@ -225,6 +236,25 @@ public class RandomInstantiation : MonoBehaviour
         }
 
         return false;
+    }
+
+    private bool IsInsideSpawnArea(Vector3 center, Vector3 extents, Quaternion rotation)
+    {
+        if (!restrictSpawnArea)
+            return true;
+        if (floorCollider == null)
+            return false;
+
+        // Keep the entire object inside the room, not just its pivot.
+        for (int x = -1; x <= 1; x += 2)
+        for (int y = -1; y <= 1; y += 2)
+        for (int z = -1; z <= 1; z += 2)
+        {
+            Vector3 corner = center + rotation * Vector3.Scale(extents, new Vector3(x, y, z));
+            if (!localSpawnArea.Contains(floorCollider.transform.InverseTransformPoint(corner)))
+                return false;
+        }
+        return true;
     }
 
     private static bool HasPickupOverlap(Vector3 center, Vector3 halfSize, Quaternion rotation)
@@ -334,6 +364,14 @@ public class RandomInstantiation : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        if (restrictSpawnArea && floorCollider != null)
+        {
+            Matrix4x4 previousMatrix = Gizmos.matrix;
+            Gizmos.matrix = floorCollider.transform.localToWorldMatrix;
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireCube(localSpawnArea.center, localSpawnArea.size);
+            Gizmos.matrix = previousMatrix;
+        }
         Gizmos.color = Color.cyan;
         if (floorCollider != null)
             Gizmos.DrawWireCube(floorCollider.bounds.center, floorCollider.bounds.size);

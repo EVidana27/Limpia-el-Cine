@@ -113,7 +113,7 @@ public class GameManager : MonoBehaviour
         if (roundText != null)
         {
             string eventName = roundEvents != null ? roundEvents.CurrentEventName : "";
-            roundText.text = $"Ronda {RoundNumber}  |  {percentage:F0}%";
+            roundText.text = $"Round {RoundNumber}  |  {percentage:F0}%";
             if (!string.IsNullOrEmpty(eventName))
                 roundText.text += $"\n<size=75%>{eventName}</size>";
             roundText.gameObject.SetActive(currentState == GameState.Playing);

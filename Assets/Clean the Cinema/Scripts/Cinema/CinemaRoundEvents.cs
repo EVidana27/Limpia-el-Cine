@@ -139,7 +139,7 @@ public class CinemaRoundEvents : MonoBehaviour
                 if (ambience == null || !ambience.TryPlayRandomTrack())
                     return false;
                 changedMusic = true;
-                CurrentEventName = "La música ha cambiado";
+                CurrentEventName = "The music has changed";
                 return true;
             case 2:
                 return TryCreateApparition();
@@ -168,7 +168,7 @@ public class CinemaRoundEvents : MonoBehaviour
         eventLight.shadows = LightShadows.None;
         eventLight.transform.rotation = Quaternion.Euler(40f, Random.Range(0f, 360f), 0f);
         changedLighting = true;
-        CurrentEventName = "Luces extrañas";
+        CurrentEventName = "Strange lights";
     }
 
     private bool TryCreateApparition()
@@ -205,7 +205,7 @@ public class CinemaRoundEvents : MonoBehaviour
         CreatePart("Right Eye", PrimitiveType.Sphere,
             new Vector3(0.14f, 2.3f, 0.28f), new Vector3(0.1f, 0.08f, 0.08f), eyeMaterial);
 
-        CurrentEventName = "Una presencia en la sala";
+        CurrentEventName = "A presence in the theater";
         apparitionRoutine = StartCoroutine(RemoveApparitionAfterDelay());
         return true;
     }

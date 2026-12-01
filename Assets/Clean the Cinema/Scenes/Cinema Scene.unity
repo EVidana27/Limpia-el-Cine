@@ -5679,6 +5679,10 @@ MonoBehaviour:
   - {fileID: 2000000014}
   - {fileID: 2000000015}
   - {fileID: 2000000016}
+  restrictSpawnArea: 1
+  localSpawnArea:
+    m_Center: {x: -0.013, y: 0.381, z: 0}
+    m_Extent: {x: 0.32, y: 0.475, z: 1}
   totalItemAmount: 10
   cleaningPrefabs:
   - {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
