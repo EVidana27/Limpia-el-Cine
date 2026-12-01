@@ -94,7 +94,7 @@ public class RandomInstantiation : MonoBehaviour
                     continue;
 
                 if (selected.prefab.name == "Tapa")
-                    position += Vector3.up * 0.1f;
+                    position += Vector3.up * 0.33f;
 
                 Instantiate(selected.prefab, position, alignment * selected.prefab.transform.rotation);
                 Physics.SyncTransforms();
