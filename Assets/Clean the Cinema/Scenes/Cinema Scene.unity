@@ -196,63 +196,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1001 &63123078
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (4)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 95.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.58810043
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 32.155327
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
 --- !u!1001 &110182813
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -638,63 +581,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6334928829290490342, guid: 12a301a9b9cf79841a1e47603555e4ac, type: 3}
   m_PrefabInstance: {fileID: 197553104}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &222914382
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (7)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 103.39
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.58810043
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 32.155327
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
 --- !u!1 &257792300
 GameObject:
   m_ObjectHideFlags: 0
@@ -898,63 +784,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1001 &264516495
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (8)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 73.67
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.45
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 32.03
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
 --- !u!1001 &274062385
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2467,63 +2296,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 717992848}
   m_CullTransparentMesh: 1
---- !u!1001 &766851316
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (5)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 97.99
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.58810043
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 32.155327
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
 --- !u!1001 &821134125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3133,6 +2905,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DepositStation
   playerBag: {fileID: 1035463524}
+  playerSource: {fileID: 1035463526}
+  depositClip: {fileID: 8300000, guid: 70eb9c6b857c7a04598e14650903e033, type: 3}
 --- !u!65 &1013680551
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3696,6 +3470,7 @@ MonoBehaviour:
   currentBagAmount: 0
   capacityTest: {fileID: 1513827918}
   upgradeMenu: {fileID: 1035463525}
+  pickupClip: {fileID: 8300000, guid: 26887162d37cc7448bc782e65f8b2a0b, type: 3}
 --- !u!114 &1035463525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4128,63 +3903,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 419f359d221b177428bcaa80d0ba4dd9, type: 3}
---- !u!1001 &1125585535
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 91.83865
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.58810043
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 32.155327
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
 --- !u!1 &1131703185
 GameObject:
   m_ObjectHideFlags: 0
@@ -4634,63 +4352,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6334928829290490342, guid: 12a301a9b9cf79841a1e47603555e4ac, type: 3}
   m_PrefabInstance: {fileID: 1174790861}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1215088149
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 87.09389
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5880982
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 34.885235
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
 --- !u!1001 &1233550328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5028,63 +4689,8 @@ MonoBehaviour:
   currentState: 0
   maxValue: 100
   progressBar: {fileID: 1670729751}
---- !u!1001 &1329236393
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (6)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 100.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.58810043
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 32.155327
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
+  playerSource: {fileID: 1035463526}
+  winClip: {fileID: 8300000, guid: 41f8bedcaa1250749abf5bbe5c9dfba0, type: 3}
 --- !u!1001 &1338070736
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5944,67 +5550,6 @@ MonoBehaviour:
   playerTransform: {fileID: 1035463518}
   playerInput: {fileID: 1035463520}
   verticalLimit: 80
---- !u!1001 &1646923795
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 88.02448
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.58809954
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 27.01488
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7762284773108817465, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: pickupMask.m_Bits
-      value: 640
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
 --- !u!1 &1670729750
 GameObject:
   m_ObjectHideFlags: 0
@@ -6110,7 +5655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomInstantiation
   floorCollider: {fileID: 0}
-  totalItemAmount: 20
+  totalItemAmount: 10
   cleaningPrefabs:
   - {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
   - {fileID: 6559269862388944761, guid: 1e4263ef53b9b1849a49ce8060578d4a, type: 3}
@@ -7072,120 +6617,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1913962350}
   m_CullTransparentMesh: 1
---- !u!1001 &1925718600
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 85.89089
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5880988
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 31.05389
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
---- !u!1001 &1937911279
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2532392615419066425, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_Name
-      value: BotePalomitas (9)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 107.725
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.58810043
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 32.155327
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2913561804348088963, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3323eade0f77ad34f83bfe1c3831be77, type: 3}
 --- !u!1 &1940028289
 GameObject:
   m_ObjectHideFlags: 0
@@ -7918,14 +7349,4 @@ SceneRoots:
   - {fileID: 1287038143}
   - {fileID: 668859909}
   - {fileID: 1022626086}
-  - {fileID: 1925718600}
-  - {fileID: 1125585535}
-  - {fileID: 63123078}
-  - {fileID: 766851316}
-  - {fileID: 1329236393}
-  - {fileID: 222914382}
-  - {fileID: 264516495}
-  - {fileID: 1937911279}
-  - {fileID: 1215088149}
-  - {fileID: 1646923795}
   - {fileID: 1013680548}

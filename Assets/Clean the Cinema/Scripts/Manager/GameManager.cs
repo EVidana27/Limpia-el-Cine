@@ -23,6 +23,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float maxValue;
     [SerializeField] private RectTransform progressBar;
 
+    [Header ("Audio")]
+    [SerializeField] private AudioSource playerSource;
+    [SerializeField] private AudioClip winClip;
+
+    private bool hasPlayed;
 
     private void Awake()
     {
@@ -78,6 +83,12 @@ public class GameManager : MonoBehaviour
         if (progressAmount >= instances.TotalItemAmount)
         {
             currentState = GameState.Victory;
+            if (!hasPlayed)
+            {
+            playerSource.pitch = 1f;    
+            playerSource.PlayOneShot(winClip);
+            hasPlayed=true;
+            }
             victoryPanel.SetActive(true);
         }
 

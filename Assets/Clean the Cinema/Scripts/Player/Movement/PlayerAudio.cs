@@ -48,6 +48,7 @@ public class PlayerAudio : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if(GameManager.instance.currentState == GameState.Victory) return;
         Vector3 currentHorizontalPosition = new Vector3(transform.localPosition.x,0f,transform.localPosition.z);
         float movedDelta = Vector3.Distance(currentHorizontalPosition, lastStepPosition);
         lastStepPosition = currentHorizontalPosition;
