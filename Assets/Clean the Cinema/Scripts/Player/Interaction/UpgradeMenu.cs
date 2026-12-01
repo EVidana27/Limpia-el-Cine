@@ -46,16 +46,11 @@ public class UpgradeMenu : MonoBehaviour
 
             if (isMenuOpen)
             {
-                Cursor.visible = true;
-                Cursor.lockState = CursorLockMode.None;
                 GameManager.instance.ChangeGameState(GameState.Waiting);
                 moneyText.gameObject.SetActive(true);
-                
             }
             else
             {
-                Cursor.visible = false;
-                Cursor.lockState = CursorLockMode.Locked;
                 GameManager.instance.ChangeGameState(GameState.Playing);
                 moneyText.gameObject.SetActive(false);
             }
@@ -71,8 +66,6 @@ public class UpgradeMenu : MonoBehaviour
             menuPanel.SetActive(false);
         if (moneyText != null)
             moneyText.gameObject.SetActive(false);
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
         if (GameManager.instance != null && GameManager.instance.currentState == GameState.Waiting)
             GameManager.instance.ChangeGameState(GameState.Playing);
     }

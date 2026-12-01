@@ -18,6 +18,10 @@ public class SkillButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField] private Color availableColor;
     [SerializeField] private Color lockedColor;
 
+    [Header ("Audio")]
+    private AudioSource audioSource;
+    [SerializeField] private AudioClip unlockClip;
+
     
 
     private void Awake()
@@ -26,6 +30,7 @@ public class SkillButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         skillManager = FindAnyObjectByType<SkillManager>();
         buttonImage = GetComponent<Image>();
         skillText = FindAnyObjectByType<SkillText>();
+        if(audioSource == null) audioSource = GetComponent<AudioSource>();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -75,7 +80,13 @@ public class SkillButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         if (skillManager == null || skillSO == null) return;
 
-        skillManager.TryToUnlockAbility(skillSO);
+        if (skillManager.TryToUnlockAbility(skillSO))
+        {
+            if(audioSource != null && unlockClip != null)
+            {
+                audioSource.PlayOneShot(unlockClip);
+            }
+        }
         
         
         

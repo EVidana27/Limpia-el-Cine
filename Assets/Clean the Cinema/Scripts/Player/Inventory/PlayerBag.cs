@@ -15,6 +15,15 @@ public class PlayerBag : MonoBehaviour
 
     [SerializeField] private TMP_Text capacityTest;
     [SerializeField] private UpgradeMenu upgradeMenu;
+
+    private AudioSource audioSource;
+    [SerializeField] private AudioClip pickupClip;
+
+
+    void Awake()
+    {
+        if(audioSource == null) audioSource = GetComponent<AudioSource>();
+    }
     void Start()
     {
         
@@ -45,9 +54,13 @@ public class PlayerBag : MonoBehaviour
         {
             return;
         }
-
         GameManager.instance.AddToProgress(amount);
         currentBagAmount+=amount;
+        if (audioSource != null && pickupClip != null)
+        {
+            audioSource.pitch = 1f;
+            audioSource.PlayOneShot(pickupClip);
+        }
         
 
         // Stop participating in physics before deferred destruction.

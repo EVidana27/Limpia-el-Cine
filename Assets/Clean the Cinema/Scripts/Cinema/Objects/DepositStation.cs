@@ -3,6 +3,8 @@ using UnityEngine;
 public class DepositStation : MonoBehaviour, IInteractable
 {
     [SerializeField] private PlayerBag playerBag;
+    [SerializeField] private AudioSource playerSource;
+    [SerializeField] private AudioClip depositClip;
 
     public void Interact()
     {
@@ -29,5 +31,15 @@ public class DepositStation : MonoBehaviour, IInteractable
 
         playerBag.DepositObjects(depositedAmount);
         MoneyManager.instance.AddMoneyByAbility(depositedAmount);
+        PlayDepositSound();
+    }
+
+    private void PlayDepositSound()
+    {
+        if (playerSource != null && depositClip != null)
+        {
+            playerSource.pitch = 1f;
+            playerSource.PlayOneShot(depositClip);
+        }
     }
 }

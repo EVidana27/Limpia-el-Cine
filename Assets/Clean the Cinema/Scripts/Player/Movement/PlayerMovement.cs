@@ -160,6 +160,8 @@ public class PlayerMovement : MonoBehaviour
         return Physics.CheckSphere(checkOrigin.position,checkSize,groundLayer,QueryTriggerInteraction.Ignore);
     }
 
+    public bool IsGround => IsGrounded();
+
 
     private void OnDrawGizmosSelected()
     {

@@ -207,6 +207,10 @@ public class RandomInstantiation : MonoBehaviour
                 Physics.AllLayers, QueryTriggerInteraction.Ignore))
                 continue;
 
+            // Litter uses trigger colliders, which the solid-obstacle query ignores.
+            if (HasPickupOverlap(clearanceCenter, halfSize, surfaceRotation))
+                continue;
+
             if (HasSurfaceAbove(surface, bottom, surfaceRotation, itemBounds.extents))
                 continue;
 
@@ -220,6 +224,17 @@ public class RandomInstantiation : MonoBehaviour
             return true;
         }
 
+        return false;
+    }
+
+    private static bool HasPickupOverlap(Vector3 center, Vector3 halfSize, Quaternion rotation)
+    {
+        foreach (Collider overlap in Physics.OverlapBox(center, halfSize, rotation,
+            Physics.AllLayers, QueryTriggerInteraction.Collide))
+        {
+            if (overlap.GetComponentInParent<PickupItem>() != null)
+                return true;
+        }
         return false;
     }
 
@@ -290,7 +305,7 @@ public class RandomInstantiation : MonoBehaviour
         bool found = false;
         foreach (Collider itemCollider in item.GetComponentsInChildren<Collider>())
         {
-            if (!itemCollider.enabled || itemCollider.isTrigger)
+            if (!itemCollider.enabled)
                 continue;
 
             Encapsulate(itemCollider.bounds, ref bounds, ref found);

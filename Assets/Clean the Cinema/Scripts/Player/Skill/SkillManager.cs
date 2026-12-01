@@ -8,6 +8,15 @@ public class SkillManager : MonoBehaviour
     [SerializeField] private PlayerAbilities abilities;
     private HashSet<SkillTree> unlockedSkills = new();
     public event Action OnSkillChanged;
+    
+    private void Awake()
+{
+    if (bag == null)
+        bag = FindAnyObjectByType<PlayerBag>();
+
+    if (abilities == null)
+        abilities = FindAnyObjectByType<PlayerAbilities>();
+}
 
     void Start()
     {

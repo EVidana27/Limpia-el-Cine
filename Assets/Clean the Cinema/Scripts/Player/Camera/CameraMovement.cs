@@ -21,9 +21,6 @@ public class CameraMovement : MonoBehaviour
     void Start()
     {
         lookAction = playerInput.actions["Look"];
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible= false;
     }
 
     // Update is called once per frame

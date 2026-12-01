@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -25,6 +26,10 @@ public class GameManager : MonoBehaviour
     public GameState currentState;
     [SerializeField] private float maxValue;
     [SerializeField] private RectTransform progressBar;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource playerSource;
+    [SerializeField] private AudioClip winClip;
 
     private bool changingRound;
     private PlayerBag playerBag;
@@ -55,6 +60,7 @@ public class GameManager : MonoBehaviour
         upgradeMenu = FindAnyObjectByType<UpgradeMenu>();
         CreateRoundLabel();
         RefreshProgress();
+        UpdateCursorState();
     }
 
     public void AddToProgress(int addAmount)
@@ -116,6 +122,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        UpdateCursorState();
         if (changingRound || instances == null || !instances.HasGenerated ||
             instances.TotalItemAmount <= 0 || currentState == GameState.Defeat)
             return;
@@ -128,6 +135,12 @@ public class GameManager : MonoBehaviour
     {
         changingRound = true;
         currentState = GameState.Victory;
+        UpdateCursorState();
+        if (playerSource != null && winClip != null)
+        {
+            playerSource.pitch = 1f;
+            playerSource.PlayOneShot(winClip);
+        }
         if (upgradeMenu != null)
             upgradeMenu.CloseMenu();
         RefreshProgress();
@@ -137,13 +150,6 @@ public class GameManager : MonoBehaviour
             victoryPanel.SetActive(true);
             victoryPanel.transform.SetAsLastSibling();
         }
-        if (victoryText != null)
-        {
-            victoryText.text = $"¡Ronda {RoundNumber} completada!\n" +
-                $"<size=55%>La siguiente ronda comienza en {victoryDisplaySeconds:0.#} s\n" +
-                "Conservas tu dinero y tus mejoras</size>";
-        }
-
         yield return new WaitForSecondsRealtime(Mathf.Max(0.1f, victoryDisplaySeconds));
 
         roundEvents.ClearEvent();
@@ -162,8 +168,7 @@ public class GameManager : MonoBehaviour
             victoryPanel.SetActive(false);
         currentState = GameState.Playing;
         changingRound = false;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        UpdateCursorState();
         RefreshProgress();
     }
 
@@ -173,7 +178,27 @@ public class GameManager : MonoBehaviour
             return;
 
         currentState = newState;
+        UpdateCursorState();
         RefreshProgress();
+    }
+
+    private void UpdateCursorState()
+    {
+        bool isPlaying = currentState == GameState.Playing;
+        Cursor.lockState = isPlaying ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !isPlaying;
+    }
+
+    public void ReturnToMenu()
+    {
+        // The menu button takes precedence over the pending automatic round transition.
+        StopAllCoroutines();
+        changingRound = true;
+        currentState = GameState.Waiting;
+        UpdateCursorState();
+        if (roundEvents != null)
+            roundEvents.ClearEvent();
+        SceneManager.LoadScene("Main Menu Scene");
     }
 
     private void CreateRoundLabel()
