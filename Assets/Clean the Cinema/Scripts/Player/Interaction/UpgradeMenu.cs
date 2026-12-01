@@ -42,16 +42,11 @@ public class UpgradeMenu : MonoBehaviour
 
             if (isMenuOpen)
             {
-                Cursor.visible = true;
-                Cursor.lockState = CursorLockMode.None;
                 GameManager.instance.ChangeGameState(GameState.Waiting);
                 moneyText.gameObject.SetActive(true);
-                
             }
             else
             {
-                Cursor.visible = false;
-                Cursor.lockState = CursorLockMode.Locked;
                 GameManager.instance.ChangeGameState(GameState.Playing);
                 moneyText.gameObject.SetActive(false);
             }

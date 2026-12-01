@@ -5,6 +5,7 @@ public class MainMenuLogic : MonoBehaviour
 {
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject creditsPanel;
 
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioSource musicSource;
@@ -43,6 +44,20 @@ public class MainMenuLogic : MonoBehaviour
         sfxSource.PlayOneShot(clickClip);
         mainMenuPanel.SetActive(true);
         settingsPanel.SetActive(false);
+    }
+
+    public void OpenCredits()
+    {
+        sfxSource.PlayOneShot(clickClip);
+        mainMenuPanel.SetActive(false);
+        creditsPanel.SetActive(true);
+    }
+
+    public void ReturnFromCredits()
+    {
+         sfxSource.PlayOneShot(clickClip);
+        mainMenuPanel.SetActive(true);
+        creditsPanel.SetActive(false);
     }
 
     public void ExitGame()

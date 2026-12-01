@@ -77,6 +77,7 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(GameManager.instance.currentState == GameState.Waiting) return;
         movementDirection = movementAction.ReadValue<Vector2>();
         if (IsGrounded())
         {
@@ -96,6 +97,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if(GameManager.instance.currentState == GameState.Waiting) return;
         MovePlayer();
     }
 
@@ -148,6 +150,8 @@ public class PlayerMovement : MonoBehaviour
     {
         return Physics.CheckSphere(checkOrigin.position,checkSize,groundLayer,QueryTriggerInteraction.Ignore);
     }
+
+    public bool IsGround => IsGrounded();
 
 
     private void OnDrawGizmosSelected()

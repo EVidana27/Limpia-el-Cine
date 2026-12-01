@@ -1,6 +1,7 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -79,12 +80,27 @@ public class GameManager : MonoBehaviour
             currentState = GameState.Victory;
             victoryPanel.SetActive(true);
         }
+
+        if(currentState == GameState.Playing)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+             Cursor.visible= false;
+        } else if(currentState == GameState.Waiting || currentState == GameState.Victory || currentState == GameState.Defeat)
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
     }
 
 
     public void ChangeGameState(GameState newState)
     {
         currentState = newState;
+    }
+
+    public void ReturnToMenu()
+    {
+        SceneManager.LoadScene("Main Menu Scene");
     }
 
 }
