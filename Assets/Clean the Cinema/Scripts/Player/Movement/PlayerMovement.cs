@@ -110,7 +110,9 @@ public class PlayerMovement : MonoBehaviour
         Vector3 FPMovementDirection = forward * movementDirection.y + right * movementDirection.x;
         FPMovementDirection.Normalize();
 
-        playerRB.linearVelocity = new Vector3(FPMovementDirection.x*playerSpeed,playerRB.linearVelocity.y,FPMovementDirection.z*playerSpeed);
+        float targetY = Mathf.Min(playerRB.linearVelocity.y, 0f);
+
+        playerRB.linearVelocity = new Vector3(FPMovementDirection.x*playerSpeed,targetY,FPMovementDirection.z*playerSpeed);
     }
 
     private void ManageSpeed()

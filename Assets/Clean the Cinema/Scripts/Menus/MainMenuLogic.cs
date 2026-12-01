@@ -5,9 +5,17 @@ public class MainMenuLogic : MonoBehaviour
 {
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject settingsPanel;
+
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioSource musicSource;
+
+    [Header ("Audio Clips")]
+    [SerializeField] private AudioClip musicClip;
+    [SerializeField] private AudioClip clickClip;
     void Start()
     {
-        
+        musicSource.clip = musicClip;
+        musicSource.Play();
     }
 
     // Update is called once per frame
@@ -19,23 +27,27 @@ public class MainMenuLogic : MonoBehaviour
 
     public void MoveToPlayScene()
     {
+        sfxSource.PlayOneShot(clickClip);
         SceneManager.LoadScene("Cinema Scene");
     }
 
     public void OpenSettingsPanel()
     {
+        sfxSource.PlayOneShot(clickClip);
         mainMenuPanel.SetActive(false);
         settingsPanel.SetActive(true);
     }
 
     public void ReturnMenu()
     {
+        sfxSource.PlayOneShot(clickClip);
         mainMenuPanel.SetActive(true);
         settingsPanel.SetActive(false);
     }
 
     public void ExitGame()
     {
+        sfxSource.PlayOneShot(clickClip);
         Application.Quit();
     }
 }
